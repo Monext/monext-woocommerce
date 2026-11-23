@@ -30,7 +30,7 @@ class WC_Payline_Update_Checker {
         $this->cache_key = 'payline_gh_release';
         $this->github_api_url = "https://api.github.com/repos/{$github_repo}/releases/latest";
 
-        $file_data = get_file_data(WP_PLUGIN_DIR . '/' . $file, array(
+        $expected_headers = array(
             'plugin_name' => 'Plugin Name',
             'description' => 'Description',
             'author' => 'Author',
@@ -38,8 +38,9 @@ class WC_Payline_Update_Checker {
             'requires_at_least' => 'Requires at least',
             'requires_php' => 'Requires PHP',
             'tested' => 'Tested up to',
-        ), 'plugin');
-        foreach ($file_data as $key => $value) {
+        );
+        $file_data = get_file_data(WP_PLUGIN_DIR . '/' . $file, $expected_headers, 'plugin');
+        foreach (array_intersect_key($file_data, $expected_headers) as $key => $value) {
             $this->$key = !empty($value) ? $value : null;
         }
 
