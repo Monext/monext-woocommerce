@@ -15,10 +15,11 @@ use Payline\Api\ApiInterface as PaylineSDK;
 
 class WC_Gateway_Payline_REC extends WC_Abstract_Recurring_Payline_NX {
 
+    const PAYMENT_ID = 'payline_rec';
 
     protected $paymentMode = 'REC';
 
-    public $id = 'payline_rec';
+    public $id = self::PAYMENT_ID;
 
     protected $defaultName = 'Monext REC';
 

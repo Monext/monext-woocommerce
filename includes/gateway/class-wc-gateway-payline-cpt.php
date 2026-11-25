@@ -15,9 +15,10 @@ use Automattic\WooCommerce\Blocks\Utils\CartCheckoutUtils;
 
 class WC_Gateway_Payline_CPT extends WC_Abstract_Payline {
 
+    const PAYMENT_ID = 'payline_cpt';
     protected $paymentMode = 'CPT';
 
-    public $id = 'payline_cpt';
+    public $id = self::PAYMENT_ID;
 
     protected $defaultName = 'Monext CPT';
 

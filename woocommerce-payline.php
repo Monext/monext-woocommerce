@@ -386,7 +386,7 @@ function payline_reuse_draft_order_for_classic_checkout( $order_id, $checkout )
     }
 
     $order = wc_get_order( $draft_order_id );
-    if ( ! $order || $order->get_status() !== 'checkout-draft' ) {
+    if ( ! $order || !$order->has_status('checkout-draft') || !isPaylinePaymentMethod($checkout->get_value('payment_method'))) {
         WC()->session->__unset( 'store_api_draft_order' );
         return $order_id;
     }
@@ -395,6 +395,38 @@ function payline_reuse_draft_order_for_classic_checkout( $order_id, $checkout )
     return $draft_order_id;
 }
 add_filter( 'woocommerce_create_order', 'payline_reuse_draft_order_for_classic_checkout', 10, 2 );
+
+/**
+ * Set order status on pending to trigger WC mails after checkout
+ *
+ * @param $order_id
+ * @param $posted_data
+ * @param $order
+ * @return void
+ */
+function payline_checkout_order_processed($order_id, $posted_data, $order)
+{
+    if (!$order instanceof WC_Order) {
+        $order = wc_get_order($order_id);
+    }
+
+    if ($order && $order->has_status('checkout-draft') && isPaylinePaymentMethod($order->get_payment_method())) {
+        $order->update_status('pending');
+    }
+}
+add_action( 'woocommerce_checkout_order_processed', 'payline_checkout_order_processed', 10, 3);
+
+
+/**
+ * Return true for payline payment methods
+ *
+ * @param $paymentMethod
+ * @return bool
+ */
+function isPaylinePaymentMethod($paymentMethod)
+{
+    return in_array($paymentMethod, array(WC_Gateway_Payline_CPT::PAYMENT_ID, WC_Gateway_Payline_NX::PAYMENT_ID, WC_Gateway_Payline_REC::PAYMENT_ID));
+}
 
 /**
  * Register Payline payment methods for Gutenberg blocks
