@@ -10,7 +10,9 @@ use Psr\Log\LoggerInterface;
 
 class WC_Payline_SDK
 {
-//    protected static $merchantSettings = null;
+    const PROD_ENDPOINT = "https://api.retail.monext.com";
+    const HOMO_ENDPOINT = 'https://api-sandbox.retail.monext.com';
+
     /**
      * @var MonextCompatClient
      */
@@ -52,8 +54,10 @@ class WC_Payline_SDK
             return null;
         }
 
+        $apiEnv = ($settings['environment'] ==PaylineSDK::ENV_HOMO)?self::HOMO_ENDPOINT:self::PROD_ENDPOINT;
+
         $newSDK = new MonextCompatClient();
-        $newSDK::configure('https://api-sandbox.retail.monext.com', base64_encode($settings['merchant_id'].':'.$settings['access_key']));
+        $newSDK::configure($apiEnv, base64_encode($settings['merchant_id'].':'.$settings['access_key']));
         $newSDK::usedBy(implode(' - ',$usedBy));
 
 
