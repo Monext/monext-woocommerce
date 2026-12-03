@@ -2,7 +2,7 @@
 /**
  * Vérificateur de mises à jour via GitHub Releases
  *
- * @since 1.5.12
+ * @since 1.5.13
  */
 
 if (!defined('ABSPATH')) exit;
