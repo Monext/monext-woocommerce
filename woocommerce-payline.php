@@ -191,7 +191,6 @@ function woocommerce_payline_init() {
      *
      */
     add_action('wp_ajax_load_log', array( 'PaylineLogsViewer', 'doAjaxGetLogs' ));
-    add_action('wp_ajax_nopriv_load_log', array( 'PaylineLogsViewer', 'doAjaxGetLogs' ));
 }
 add_action('woocommerce_init', 'woocommerce_payline_init');
 

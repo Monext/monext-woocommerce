@@ -9,7 +9,6 @@ class PaylineLogsViewer {
 			'logsFilesArray' => self::getPaylineLogsFilesList(),
 		);
 
-//		wc_get_template( 'admin/logs-viewer.php', $template_data );
 		load_template( WP_PLUGIN_DIR.'/payline/templates/admin/logs-viewer.php', true, $template_data );
 	}
 
@@ -29,6 +28,10 @@ class PaylineLogsViewer {
 
 	public static function doAjaxGetLogs()
 	{
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
 		$logFileContent = self::getLogsLines($_GET['data']);
 		wp_send_json_success($logFileContent);
 	}
@@ -36,7 +39,7 @@ class PaylineLogsViewer {
 	protected static function getLogsLines($logFilename)
 	{
 		$logFileContent = [];
-		if ($logFilename) {
+		if ($logFilename && in_array($logFilename, self::getPaylineLogsFilesList())) {
 			$logFile =  WP_CONTENT_DIR.'/uploads/wc-logs/payline/'. $logFilename;
 			$reader = new LogReader($logFile, 0);
 
