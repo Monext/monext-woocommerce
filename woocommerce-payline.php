@@ -3,7 +3,7 @@
  * Plugin Name: Monext
  * Plugin URI: https://docs.payline.com/display/DT/Plugin+WooCommerce
  * Description: integrations of Monext payment solution in your WooCommerce store
- * Version: 1.6.0
+ * Version: 1.6.1
  * Author: Monext
  * Text Domain: monext-online-woocommerce
  * Author URI: https://www.monext.fr
@@ -42,7 +42,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 define('WCPAYLINE_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('WCPAYLINE_PLUGIN_PATH', plugin_dir_path(__FILE__));
 define('WCPAYLINE_PLUGIN_CLASS', plugin_basename(__FILE__));
-define('WCPAYLINE_PLUGIN_VERSION', '1.6.0');
+define('WCPAYLINE_PLUGIN_VERSION', '1.6.1');
 
 function woocommerce_payline_activation()
 {

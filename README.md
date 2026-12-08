@@ -51,7 +51,15 @@ The current minimum requirements are:
 
 ### Installation process
 
-You will need to download the last available released package ( **woocommerce-payline_vx.x.x.zip**
+:warning: To ensure optimal compatibility with your subscription plan, please download the version of the module that corresponds to your plan:
+
+* **Starter Pack**: version **1.5.x**
+* **Easy, Maxi and Myline Packs**: version **1.6.x**
+
+We recommend that you check your plan before installation and update to the appropriate version. If you have any questions or require assistance, our teams are here to help.
+
+
+Download the appropriate release package ( **woocommerce-payline_vx.x.x.zip**
 ) from the [Github Releases page](https://github.com/Monext/monext-woocommerce/releases) 
 
 
